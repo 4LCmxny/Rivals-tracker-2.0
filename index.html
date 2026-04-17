@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Roblox Rivals Tracker</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(180deg, #0f172a, #020617);
+  color: white;
+  text-align: center;
+}
+
+/* TOP BAR */
+.navbar {
+  background: #020617;
+  padding: 15px;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: left;
+  padding-left: 30px;
+  border-bottom: 2px solid #38bdf8;
+}
+
+/* HEADER */
+.header {
+  padding: 60px 20px;
+}
+
+.header h1 {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+/* SEARCH */
+.search-box {
+  margin-top: 20px;
+}
+
+input {
+  padding: 15px;
+  width: 300px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  padding: 15px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #38bdf8;
+  color: white;
+  cursor: pointer;
+}
+
+/* RESULT */
+#result {
+  margin-top: 20px;
+}
+
+/* CARDS */
+.section {
+  margin: 40px 20px;
+}
+
+.card {
+  background: #1e293b;
+  padding: 20px;
+  margin: 20px auto;
+  width: 80%;
+  border-radius: 15px;
+  box-shadow: 0 0 20px #38bdf8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="navbar">
+  🎮 Roblox Rivals Tracker
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <h1>🔥 Find Your Rivals Stats</h1>
+
+  <div class="search-box">
+    <input id="searchInput" placeholder="Enter player name...">
+    <button onclick="searchPlayer()">Search</button>
+  </div>
+
+  <div id="result"></div>
+</div>
+
+<!-- LEADERBOARDS -->
+<div class="section">
+
+  <div class="card">
+    <h2>🏆 Top Win Streak</h2>
+    <p>SlingshotBwai - 22,491</p>
+  </div>
+
+  <div class="card">
+    <h2>💀 Most Eliminations</h2>
+    <p>aceGear - 800,000</p>
+  </div>
+
+  <div class="card">
+    <h2>🥇 Most Wins</h2>
+    <p>SubToJvkefla - 37,898</p>
+  </div>
+
+  <div class="card">
+    <h2>⭐ Highest Level</h2>
+    <p>Swift - 1,491</p>
+  </div>
+
+</div>
+
+<script>
+const players = {
+  "monkeyrobbo": {
+    winstreak: "5",
+    eliminations: "1200",
+    wins: "300",
+    level: "127"
+  },
+
+  "levim97871": {
+    winstreak: "1",
+    eliminations: "500",
+    wins: "551",
+    level: "141"
+  }
+};
+
+function searchPlayer() {
+  const input = document.getElementById("searchInput").value.toLowerCase();
+  const result = document.getElementById("result");
+
+  if (players[input]) {
+    const p = players[input];
+    result.innerHTML = `
+      <div class="card">
+        <h2>${input}</h2>
+        🔥 Winstreak: ${p.winstreak}<br>
+        💀 Eliminations: ${p.eliminations}<br>
+        🏆 Wins: ${p.wins}<br>
+        ⭐ Level: ${p.level}
+      </div>
+    `;
+  } else {
+    result.innerHTML = "Player not found ❌";
+  }
+}
+</script>
+
+</body>
+</html>
